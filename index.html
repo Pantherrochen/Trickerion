@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Trickerion Zauberfinder</title>
+  <meta name="claude:search" content="Hilfs-App auf Deutsch für das Brettspiel Trickerion: Requisiten der eigenen Werkstatt antippen und sehen, welche der 48 Zauber am wenigsten Münzen kosten. Mit Filtern nach Zauberschule und Mindestruhm, Zauberkarten in Großansicht und den Endgame-Effekten der 36-Ruhm-Zauber. Aussehen wie die Anleitung: weinroter Samt, Gold und Pergament.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Welcher Zauber lohnt sich? Requisiten antippen und die 48 Zauber aus Trickerion nach Kosten und Erlös vergleichen.">
+  <meta name="theme-color" content="#4a0f26">
+  <link rel="icon" href="bilder/symbole/splitter.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="blatt">
+    <header class="titel"><h1><img src="bilder/titel.webp" width="1955" height="397" alt="Trickerion – Meister der Magie"></h1></header>
+
+    <div class="tafeln" id="tafeln">
+      <section class="tafel" aria-labelledby="t-werkstatt">
+        <h2 class="plakette" id="t-werkstatt"><span>Werkstatt</span></h2>
+        <div class="auswahl">
+          <div><h3>Verfügbare Requisiten</h3><div class="raster" id="werkstatt-raster"></div></div>
+          <div class="eigene"><h3>Deine Requisiten</h3><div class="faecher" id="werkstatt-faecher"></div></div>
+        </div>
+      </section>
+      <section class="tafel" id="marktplatz" aria-labelledby="t-markt" hidden>
+        <h2 class="plakette" id="t-markt"><span>Marktplatz</span></h2>
+        <div class="auswahl">
+          <div><h3>Verfügbare Requisiten</h3><div class="raster" id="markt-raster"></div></div>
+          <div class="eigene"><h3>Requisiten am Markt</h3><div class="faecher" id="markt-faecher"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <h2 class="plakette"><span>Zauber</span></h2>
+    <section class="filter" aria-label="Filter">
+      <div role="group" aria-labelledby="l-schule"><h3 id="l-schule">Zauberschule</h3><div class="schulen" id="schulen"></div></div>
+      <div role="group" aria-labelledby="l-ruhm"><h3 id="l-ruhm">Benötigter Ruhm</h3><div class="sterne" id="sterne"></div></div>
+      <div class="optionen">
+        <label><input type="checkbox" id="nur-markt"><span>Beachte nur Materialien, die am Markt verfügbar sind</span></label>
+        <label><input type="checkbox" id="effekte"><span>Zeige mir die Effekte der 36 Ruhm Zauber an</span></label>
+      </div>
+    </section>
+
+    <div id="tabellenansicht">
+      <fieldset class="sortierung" id="sortierung">
+        <legend>Sortierung: zuerst wenig Münzen ausgeben, dann mehr</legend>
+      </fieldset>
+      <table>
+        <thead><tr id="kopf"></tr></thead>
+        <tbody id="zeilen"></tbody>
+      </table>
+      <p class="leer" id="leer" hidden></p>
+      <section class="legende" aria-labelledby="l-legende"><h3 id="l-legende">Legende</h3><ul id="legende"></ul></section>
+    </div>
+    <div id="effektansicht" hidden></div>
+
+    <footer>
+      <p>Trickerion Zauberfinder, erstellt von Pantherrochen nach der <a href="https://trickerionapp.vercel.app/">Trickerion-App</a> von <a href="http://www.samuelhuerga.com">Samuel Huerga</a>, Lizenz <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>.</p>
+      <p>Die Abbildungen stammen aus der Anleitung und dem Handbuch des Zauberers. Die Rechte daran liegen bei Mindclash Games und Corax Games.</p>
+    </footer>
+  </main>
+
+  <dialog id="karte" aria-labelledby="karte-name">
+    <button type="button" class="zu" id="karte-zu" aria-label="Schließen">×</button>
+    <div class="karte-inhalt">
+      <img id="karte-bild" width="519" height="793" alt="">
+      <h2 id="karte-name" class="nur-vorlesen"></h2>
+      <p id="karte-bonus"></p>
+    </div>
+  </dialog>
+
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

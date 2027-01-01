@@ -1,0 +1,194 @@
+/* Look nach der Trickerion-Anleitung: weinroter Samt mit Goldprägung außen,
+   Pergament innen, gesperrte rote Überschriften in verzierten Plaketten. */
+@font-face{font-family:Jost;font-weight:400;src:url(schrift/jost-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;font-weight:500;src:url(schrift/jost-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;font-weight:700;src:url(schrift/jost-700.woff2) format("woff2");font-display:swap}
+:root{
+  color-scheme:light;
+  --tinte:#3b1f14; --rot:#8a1a1c; --samt:#4a0f26; --gold:#b39a5f; --gold-hell:#e6d3a0;
+  --hell:rgba(255,250,232,.62); --linie:rgba(138,26,28,.28);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;padding:32px 16px;color:var(--tinte);font:17px/1.45 Jost,"Brandon Grotesque","Century Gothic",Futura,sans-serif;background:var(--samt) url(bilder/samt.webp)}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input{font:inherit;color:inherit}
+button{padding:0;border:0;background:none;cursor:pointer}
+img{display:block}
+a{color:var(--rot)}
+:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.blatt{max-width:1060px;margin:0 auto;padding:0 40px 30px;border-radius:12px;background:#f1e2b8 url(bilder/pergament.webp) center top/1100px;box-shadow:0 0 0 2px var(--samt),0 0 0 5px var(--gold),0 14px 44px 8px rgba(0,0,0,.5)}
+.titel{margin:0 -40px 28px;overflow:hidden;border-radius:12px 12px 0 0;border-bottom:4px solid var(--gold);background:var(--samt)}
+.titel img{width:100%;height:auto}
+
+/* Plakette mit Schnörkeln links und rechts */
+.plakette{position:relative;width:fit-content;min-width:min(330px,76%);margin:0 auto 20px;padding:8px 26px 9px;border:2px solid var(--rot);border-radius:9px;box-shadow:inset 0 0 0 3px #f6ebc9,inset 0 0 0 4px var(--rot);background:#f6ebc9;color:var(--rot);font-size:24px;font-weight:700;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.plakette::before,.plakette::after{content:"";position:absolute;top:50%;width:17px;height:34px;margin-top:-17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 34' fill='none' stroke='%238a1a1c' stroke-width='1.7'%3E%3Cpath d='M17 1Q8 2 9 9q-8 1-8 8t8 8q-1 7 8 8M17 7q-5 2-4 7-6-1-6 3t6 3q-1 5 4 7M17 14q-4 0-4 3t4 3'/%3E%3C/svg%3E") center/contain no-repeat}
+.plakette::before{right:100%}
+.plakette::after{left:100%;transform:scaleX(-1)}
+h3{margin-bottom:9px;color:var(--rot);font-size:15px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;line-height:1.25}
+
+/* Werkstatt und Marktplatz */
+.tafeln{display:grid;gap:26px;margin-bottom:32px}
+.tafeln.zwei{grid-template-columns:1fr 1fr;gap:20px}
+.tafel{padding:0}
+.auswahl{display:flex;gap:20px 34px;padding:18px 20px;border-radius:9px;background:var(--hell)}
+.raster{display:grid;grid-template-columns:repeat(4,52px);gap:8px}
+.raster button{border-radius:5px}
+.raster img,.faecher img{width:100%;height:auto;border-radius:5px;box-shadow:0 1px 3px rgba(59,31,20,.55)}
+.raster button:hover img{filter:brightness(1.1)}
+.raster button:active{transform:scale(.94)}
+.eigene{flex:1}
+.faecher{display:grid;grid-template-columns:repeat(auto-fill,78px);gap:10px}
+.faecher button{position:relative}
+.faecher button:hover img{filter:saturate(.45)}
+.fach{height:78px;border:2px dashed rgba(59,31,20,.28);border-radius:6px}
+.faecher b,.fehlt b{position:absolute;display:grid;place-items:center;border-radius:50%;background:var(--tinte);color:#fff;line-height:1;font-weight:700}
+.faecher b{right:-5px;bottom:-5px;width:26px;height:26px;font-size:16px}
+.zwei .auswahl{flex-direction:column}
+.zwei .faecher{grid-template-columns:repeat(auto-fill,64px)}
+.zwei .fach{height:64px}
+
+/* Filter */
+.filter{display:grid;grid-template-columns:auto auto 1fr;gap:20px 34px;margin-bottom:24px}
+.schulen,.sterne{display:flex;gap:6px}
+.schulen button,.sterne button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:6px 5px;border:2px solid transparent;border-radius:9px;transition:opacity .15s}
+.schulen button{width:86px}
+.schulen img{height:42px;width:auto}
+.schulen span{font-size:14px;line-height:1.1}
+.sterne button{width:62px}
+.sterne .stern{width:46px;height:45px}
+.schulen button:hover,.sterne button:hover:enabled{background:var(--hell)}
+.gewaehlt [aria-pressed=false]{opacity:.5}
+.filter [aria-pressed=true]{border-color:var(--rot);background:var(--hell)}
+.sterne button:disabled{cursor:default}
+.optionen{display:grid;align-content:center;gap:4px}
+.optionen label{display:flex;align-items:center;gap:12px;min-height:44px;line-height:1.25;cursor:pointer}
+.optionen input,.sortierung input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--tinte);border-radius:5px;background:#fffaf0;cursor:pointer}
+.sortierung input{width:20px;height:20px;border-radius:50%}
+.optionen input:checked,.sortierung input:checked{background:var(--rot);box-shadow:inset 0 0 0 3px #fffaf0}
+.optionen label:has(:disabled){opacity:.5;cursor:default}
+
+/* Sortierung */
+.sortierung{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0 0 10px;padding:0;border:0}
+.sortierung legend{float:left;padding:0;margin-right:2px;font-weight:700}
+.sortierung label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer}
+
+/* Symbole */
+.sym{display:block;width:auto;height:24px;margin:0 auto}
+svg.sym{width:24px}
+.sortierung .sym{height:22px;margin:0}
+.bogen{position:relative;display:block;width:fit-content;margin:0 auto;padding-top:6px}
+.bogen .sym{height:20px}
+.bogen svg{position:absolute;left:50%;top:-1px;width:31px;height:8px;margin-left:-15px}
+.stern{display:block;width:34px;height:33px;margin:0 auto}
+.stern text{font:700 12px Jost,sans-serif;letter-spacing:-.5px;fill:#3b1f14}
+.stern .n1{font-size:15px}
+.stufen{display:flex;justify-content:center;gap:2px}
+.stufen i{display:grid;place-items:center;width:21px;height:21px;border:1.5px solid var(--tinte);background:#ecd79c;font:700 9px/1 Arial,sans-serif;letter-spacing:0}
+.stufen i:nth-child(2){background:#d97c2b}
+.stufen i:nth-child(3){background:#a5303a;color:#fff}
+
+/* Tabelle */
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+thead{background:var(--gold-hell);box-shadow:inset 0 2px 0 var(--rot),inset 0 -2px 0 var(--rot)}
+thead th,thead td{padding:9px 5px}
+tbody tr{cursor:pointer;border-bottom:1px solid var(--linie)}
+tbody tr:nth-child(odd){background:var(--hell)}
+tbody tr:hover{background:#f0d895}
+tbody td{padding:5px;font-size:18px}
+tbody th{padding:3px 8px;text-align:left;font-weight:500}
+tbody th button{width:100%;min-height:40px;text-align:left;font-weight:500;line-height:1.2}
+.trenn{border-left:2px solid var(--gold)}
+.schule{height:30px;width:auto;margin:0 auto}
+.fehlt{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 9px}
+.fehlt span{position:relative}
+.fehlt img{width:33px;height:33px;border-radius:3px;box-shadow:0 1px 2px rgba(59,31,20,.5)}
+.fehlt b{right:-5px;bottom:-3px;width:17px;height:17px;font-size:12px}
+.kosten{color:var(--rot);font-size:20px;font-weight:700}
+.leer{padding:30px 16px;background:var(--hell);text-align:center;font-size:18px}
+
+/* Legende */
+.legende{margin-top:22px;padding:16px 20px;border-radius:9px;background:var(--hell)}
+.legende ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px}
+.legende li{display:flex;align-items:center;gap:12px;line-height:1.25}
+.legende li>span{flex:none;width:70px}
+
+/* Endgame-Effekte */
+.effekte{margin-bottom:26px}
+.effekte h3{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:7px;border-bottom:2px solid var(--rot);font-size:20px}
+.effekte h3 img{height:40px;width:auto}
+.effekte ul{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.effekte li{display:flex;align-items:center;gap:16px;padding:12px 14px;border-radius:9px;background:var(--hell);cursor:pointer}
+.effekte li:hover{background:#f6e3ab}
+.effekte li>img{flex:none;width:116px;height:auto}
+.effekte li button{min-height:28px;text-align:left;font-weight:700;font-size:18px;line-height:1.2}
+.effekte li p{line-height:1.35}
+.hinweis{padding:12px 16px;border-top:2px solid var(--rot);border-bottom:2px solid var(--rot);background:rgba(190,140,60,.22)}
+
+footer{margin-top:30px;text-align:center;font-size:14px;line-height:1.45}
+
+/* Zauberkarte */
+dialog{width:fit-content;max-width:94vw;max-height:none;padding:0;border:0;overflow:visible;background:none;color:var(--gold-hell)}
+dialog::backdrop{background:rgba(28,5,14,.88)}
+.karte-inhalt{width:min(88vw,430px,calc((100dvh - 150px)*.654))}
+.karte-inhalt img{width:100%;height:auto;border-radius:6.2%/4%;box-shadow:0 8px 40px #000}
+#karte-bonus{margin-top:12px;text-align:center;line-height:1.35}
+.zu{position:absolute;z-index:1;top:-16px;right:-14px;width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;background:var(--samt);color:var(--gold-hell);font:26px/1 Arial,sans-serif}
+.zu:focus-visible{outline-color:var(--gold-hell)}
+
+@media (max-width:900px){
+  .filter{grid-template-columns:auto 1fr}
+  .optionen{grid-column:1/-1}
+  .effekte ul,.tafeln.zwei{grid-template-columns:minmax(0,1fr)}
+  .zwei .auswahl{flex-direction:row}
+}
+@media (max-width:640px){
+  body{padding:10px 8px;font-size:16px}
+  .blatt{padding:0 10px 22px}
+  .titel{margin:0 -10px 20px}
+  .titel img{width:190%;margin-left:-45%}
+  .plakette{font-size:20px;margin-bottom:14px}
+  .tafeln{margin-bottom:24px}
+  .auswahl,.zwei .auswahl{flex-direction:column;padding:14px 12px}
+  .raster{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .raster button{min-height:44px}
+  .faecher,.zwei .faecher{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .fach,.zwei .fach{height:auto;aspect-ratio:1}
+  .filter{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:16px}
+  .schulen button{flex:1;width:auto;padding:6px 0}
+  .schulen span{font-size:13px}
+  .sterne button{min-height:58px}
+  .sortierung{justify-content:space-between;gap:0 8px}
+  .sortierung legend{width:100%}
+  .sortierung label{gap:5px;font-size:15px}
+  /* Alle zehn Spalten passen ohne Scrollen auf das Handy */
+  table{table-layout:fixed;margin:0 -6px;width:calc(100% + 12px)}
+  thead th,thead td{padding:8px 0}
+  tbody td{padding:5px 0;font-size:16px}
+  tbody th{padding:3px 3px 3px 5px}
+  tbody th button{font-size:14.5px;hyphens:auto;overflow-wrap:break-word}
+  thead tr>:nth-child(1){width:8%}
+  thead tr>:nth-child(3),thead tr>:nth-child(5){width:8%}
+  thead tr>:nth-child(4){width:17.5%}
+  thead tr>:nth-child(n+6){width:6.3%}
+  thead .stufen i{width:17px;height:17px;font-size:7px}
+  .sym{height:19px}
+  svg.sym{width:19px}
+  .bogen .sym{height:16px}
+  .bogen svg{width:24px;margin-left:-12px}
+  .schule{height:20px}
+  .stern{width:27px;height:26px}
+  .fehlt{gap:4px 6px}
+  .fehlt img{width:25px;height:25px}
+  .fehlt b{width:15px;height:15px;font-size:11px}
+  .legende{padding:14px 12px}
+  .legende ul{grid-template-columns:minmax(0,1fr)}
+  .effekte li{gap:12px;padding:10px}
+  .effekte li>img{width:88px}
+  .zu{right:-6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
