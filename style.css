@@ -8,6 +8,7 @@
   --tinte:#3b1f14; --rot:#8a1a1c; --samt:#4a0f26; --gold:#b39a5f; --gold-hell:#e6d3a0;
   --hell:rgba(255,250,232,.62); --linie:rgba(138,26,28,.28);
 }
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;padding:32px 16px;color:var(--tinte);font:17px/1.45 Jost,"Brandon Grotesque","Century Gothic",Futura,sans-serif;background:var(--samt) url(bilder/samt.webp)}
@@ -21,8 +22,15 @@ a{color:var(--rot)}
 .nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 .blatt{max-width:1060px;margin:0 auto;padding:0 40px 30px;border-radius:12px;background:#f1e2b8 url(bilder/pergament.webp) center top/1100px;box-shadow:0 0 0 2px var(--samt),0 0 0 5px var(--gold),0 14px 44px 8px rgba(0,0,0,.5)}
-.titel{margin:0 -40px 28px;overflow:hidden;border-radius:12px 12px 0 0;border-bottom:4px solid var(--gold);background:var(--samt)}
+.titel{margin:0 -40px;overflow:hidden;border-radius:12px 12px 0 0;background:var(--samt)}
 .titel img{width:100%;height:auto}
+
+/* Sprungleiste, bleibt beim Scrollen oben stehen */
+.sprung{position:sticky;top:0;z-index:5;display:flex;justify-content:center;margin:0 -40px 28px;border-top:1px solid var(--gold);border-bottom:4px solid var(--gold);background:var(--samt) url(bilder/samt.webp)}
+.sprung a{display:flex;align-items:center;min-height:48px;padding:0 20px;color:var(--gold-hell);font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.sprung a+a{border-left:1px solid rgba(179,154,95,.4)}
+.sprung a:hover{background:rgba(230,211,160,.16);color:#fff6da}
+.sprung a:focus-visible{outline-color:var(--gold-hell);outline-offset:-5px}
 
 /* Plakette mit Schnörkeln links und rechts */
 .plakette{position:relative;width:fit-content;min-width:min(330px,76%);margin:0 auto 20px;padding:8px 26px 9px;border:2px solid var(--rot);border-radius:9px;box-shadow:inset 0 0 0 3px #f6ebc9,inset 0 0 0 4px var(--rot);background:#f6ebc9;color:var(--rot);font-size:24px;font-weight:700;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;text-align:center}
@@ -184,7 +192,10 @@ dialog::backdrop{background:rgba(28,5,14,.88)}
 @media (max-width:640px){
   body{padding:10px 8px;font-size:16px}
   .blatt{padding:0 10px 22px}
-  .titel{margin:0 -10px 20px}
+  .titel{margin:0 -10px}
+  .sprung{justify-content:flex-start;margin:0 -10px 20px;overflow-x:auto;scrollbar-width:none}
+  .sprung a{flex:1 0 auto;min-width:max-content;justify-content:center;min-height:46px;padding:0 5px;font-size:12.5px;letter-spacing:.02em}
+  .sprung a span{display:none}
   .titel img{width:190%;margin-left:-45%}
   .plakette{font-size:20px;margin-bottom:14px}
   .tafeln{margin-bottom:24px}
@@ -230,4 +241,5 @@ dialog::backdrop{background:rgba(28,5,14,.88)}
   .effekte li>img{width:88px}
   .zu{right:-6px}
 }
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

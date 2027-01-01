@@ -8,11 +8,14 @@
   <meta name="description" content="Welcher Trick lohnt sich? Requisiten antippen und die 48 Tricks aus Trickerion nach Kosten und Erlös vergleichen.">
   <meta name="theme-color" content="#4a0f26">
   <link rel="icon" href="bilder/symbole/splitter.webp">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main class="blatt">
     <header class="titel"><h1><img src="bilder/titel.webp" width="1955" height="397" alt="Trickerion – Meister der Magie"></h1></header>
+    <nav class="sprung" aria-label="Abschnitte">
+      <a href="#t-werkstatt">Werkstatt</a><a href="#t-tricks">Tricks</a><a href="#t-prophezeiungen">Prophezeiungen</a><a href="#t-zauberer">Fähigkeiten<span>&nbsp;der Zauberer</span></a>
+    </nav>
 
     <div class="tafeln" id="tafeln">
       <section class="tafel" aria-labelledby="t-werkstatt">
@@ -31,7 +34,7 @@
       </section>
     </div>
 
-    <h2 class="plakette"><span>Tricks</span></h2>
+    <h2 class="plakette" id="t-tricks"><span>Tricks</span></h2>
     <section class="filter" id="filter" aria-label="Filter">
       <div role="group" aria-labelledby="l-schule"><h3 id="l-schule">Zauberschule</h3><div class="schulen" id="schulen"></div></div>
       <div role="group" aria-labelledby="l-ruhm"><h3 id="l-ruhm">Benötigter Ruhm</h3><div class="sterne" id="sterne"></div></div>
@@ -81,7 +84,7 @@
     </div>
   </dialog>
 
-  <script src="daten.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="daten.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
