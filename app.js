@@ -111,6 +111,8 @@
     SPALTEN.map((s) => `<th scope="col" class="${s.k || ""}">${s.kopf}</th>`).join("");
   $("legende").innerHTML = SPALTEN.map((s) => `<li><span aria-hidden="true">${s.kopf}</span>${s.text}</li>`).join("");
 
+  $("prophezeiungen").innerHTML = PROPHEZEIUNGEN.map((text, i) => `<li><img src="bilder/prophezeiungen/${i + 1}.webp" width="148" height="148" alt="" loading="lazy">${text}</li>`).join("");
+
   // ---- Bedienung ----
   const beiKlick = (id, tun) => $(id).addEventListener("click", (e) => {
     const b = e.target.closest("[data-id],[data-wert]");
