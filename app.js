@@ -27,12 +27,16 @@
   const SORTIERUNG = [["ruhm", "ruhm", "Ruhm"], ["muenzen", "muenze", "Münzen"], ["splitter", "splitter", "Splitter"]];
 
   // ---- Zustand ----
-  const z = { eigene: {}, markt: {}, sortierung: "ruhm", schule: null, ruhm: null, nurMarkt: false, effekte: false, phasen: false };
+  const z = { eigene: {}, markt: {}, sortierung: "ruhm", schulen: [], ruhmstufen: [], nurMarkt: false, effekte: false, phasen: false };
   try { Object.assign(z, JSON.parse(localStorage.getItem(SPEICHER)) || {}); } catch { /* ohne Speicher starten */ }
+
+  // Ohne Auswahl passt alles, sonst jeder angeklickte Wert.
+  const passt = (auswahl, wert) => !auswahl.length || auswahl.includes(wert);
+  const umschalten = (auswahl, wert) => auswahl.includes(wert) ? auswahl.filter((x) => x !== wert) : [...auswahl, wert];
 
   function auswerten() {
     return ZAUBER
-      .filter((t) => (!z.schule || t.schule === z.schule) && (!z.ruhm || t.mindestruhm === z.ruhm))
+      .filter((t) => passt(z.schulen, t.schule) && passt(z.ruhmstufen, t.mindestruhm))
       .map((t) => {
         const fehlt = Object.entries(t.requisiten).map(([r, n]) => [r, n - (z.eigene[r] || 0)]).filter(([, n]) => n > 0);
         return { ...t, fehlt, kosten: fehlt.reduce((s, [r, n]) => s + n * PREIS[r], 0) };
@@ -81,17 +85,17 @@
     $("effektansicht").hidden = !z.effekte;
     $("phasenansicht").hidden = !z.phasen;
 
-    const ruhm = z.effekte ? 36 : z.ruhm;
-    for (const [gruppe, wert] of [["schulen", z.schule], ["sterne", ruhm]]) {
-      $(gruppe).classList.toggle("gewaehlt", wert !== null);
-      for (const b of $(gruppe).children) b.setAttribute("aria-pressed", b.dataset.wert === String(wert));
+    const ruhm = z.effekte ? [36] : z.ruhmstufen;
+    for (const [gruppe, auswahl] of [["schulen", z.schulen], ["sterne", ruhm.map(String)]]) {
+      $(gruppe).classList.toggle("gewaehlt", auswahl.length > 0);
+      for (const b of $(gruppe).children) b.setAttribute("aria-pressed", auswahl.includes(b.dataset.wert));
     }
     for (const b of $("sterne").children) b.disabled = !tabelle;
     for (const b of $("schulen").children) b.disabled = z.phasen;
     for (const e of document.getElementsByName("sortierung")) e.checked = e.value === z.sortierung;
 
     if (z.effekte) {
-      $("effektansicht").innerHTML = SCHULEN.filter((s) => !z.schule || s.id === z.schule).map((s) =>
+      $("effektansicht").innerHTML = SCHULEN.filter((s) => passt(z.schulen, s.id)).map((s) =>
         `<section class="effekte"><h3><img src="bilder/symbole/${s.id}.webp" alt="">${s.titel}</h3>
         <ul>${ZAUBER.filter((t) => t.bonus && t.schule === s.id).map(effekt).join("")}</ul></section>`).join("") +
         `<p class="hinweis">Die Effekte zählen nur mit der Erweiterung „Die Dunklen Gassen“ und nur, wenn du am Spielende auch alle Requisiten des Tricks besitzt.</p>`;
@@ -140,9 +144,9 @@
   beiKlick("werkstatt-faecher", (r) => { delete z.eigene[r]; });
   beiKlick("markt-raster", (r) => { if (z.markt[r]) delete z.markt[r]; else z.markt[r] = 1; });
   beiKlick("markt-faecher", (r) => { delete z.markt[r]; });
-  // Ein Klick zeigt genau diese Tricks, ein zweiter Klick wieder alle.
-  beiKlick("schulen", (s) => { z.schule = z.schule === s ? null : s; });
-  beiKlick("sterne", (n) => { z.ruhm = z.ruhm === +n ? null : +n; });
+  // Mehrere Schulen und Ruhmstufen sind gleichzeitig wählbar, ein zweiter Klick wählt wieder ab.
+  beiKlick("schulen", (s) => { z.schulen = umschalten(z.schulen, s); });
+  beiKlick("sterne", (n) => { z.ruhmstufen = umschalten(z.ruhmstufen, +n); });
   $("nur-markt").addEventListener("change", (e) => { z.nurMarkt = e.target.checked; zeigen(); });
   $("effekte").addEventListener("change", (e) => { z.effekte = e.target.checked; z.phasen = false; zeigen(); });
   $("phasen").addEventListener("change", (e) => { z.phasen = e.target.checked; z.effekte = false; zeigen(); });
