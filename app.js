@@ -110,6 +110,7 @@
   $("werkstatt-raster").innerHTML = $("markt-raster").innerHTML = REQUISITEN.map(knopf).join("");
   $("schulen").innerHTML = SCHULEN.map((s) => `<button type="button" data-wert="${s.id}"><img src="bilder/symbole/${s.id}.webp" alt=""><span>${s.name}</span></button>`).join("");
   $("sterne").innerHTML = [1, 16, 36].map((n) => `<button type="button" data-wert="${n}">${stern(n)}</button>`).join("");
+  $("effekte-text").insertAdjacentHTML("afterbegin", stern(36));
   $("sortierung").insertAdjacentHTML("beforeend", SORTIERUNG.map(([wert, sym, text]) =>
     `<label><input type="radio" name="sortierung" value="${wert}">${bild(sym, "")}<span>${text}</span></label>`).join(""));
   $("kopf").innerHTML = `<td></td><th scope="col"><span class="nur-vorlesen">Trick</span></th>` +
