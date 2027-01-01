@@ -113,6 +113,10 @@
 
   $("prophezeiungen").innerHTML = PROPHEZEIUNGEN.map((text, i) => `<li><img src="bilder/prophezeiungen/${i + 1}.webp" width="148" height="148" alt="" loading="lazy">${text}</li>`).join("");
 
+  $("zauberer").innerHTML = SCHULEN.map((s) => `<section class="effekte"><h3><img src="bilder/symbole/${s.id}.webp" alt="">${s.name}</h3>
+    <ul>${ZAUBERER.filter((p) => p.schule === s.id).map((p) => `<li><img src="bilder/zauberer/${p.id}.webp" alt="" loading="lazy">
+      <div><h4>${p.name}</h4><p><em>${p.faehigkeit}:</em> ${p.text}</p></div></li>`).join("")}</ul></section>`).join("");
+
   // ---- Bedienung ----
   const beiKlick = (id, tun) => $(id).addEventListener("click", (e) => {
     const b = e.target.closest("[data-id],[data-wert]");

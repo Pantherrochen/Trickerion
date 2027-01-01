@@ -5,7 +5,7 @@ Deutsche Hilfs-App für das Brettspiel Trickerion. Requisiten der eigenen Werkst
 Zum Starten `index.html` im Browser öffnen. Alle Dateien müssen im selben Ordner liegen.
 
 - `index.html`, `style.css`, `app.js`: Oberfläche und Berechnung
-- `daten.js`: alle Zauber mit Werten und Endgame-Effekten, dazu die Prophezeiungen
+- `daten.js`: alle Zauber mit Werten und Endgame-Effekten, dazu die Prophezeiungen und die Fähigkeiten der Zauberer
 - `bilder/`: Zauberkarten, Requisiten, Prophezeiungen und Symbole
 - `schrift/`: Schriftart Jost (Lizenz liegt bei)
 
