@@ -116,3 +116,12 @@ const ZAUBERER = [
   { id: "der-grosse-optico", schule: "optisch", name: "Der Große Optico", faehigkeit: "Tarnmantel", text: "Er darf einmal pro Runde eine reguläre Auftragskarte mit der gleichen Wirkung benutzen wie eine für den gleichen Ort aufgedeckt liegende spezielle Auftragskarte eines anderen Spielers." },
   { id: "der-gentleman", schule: "optisch", name: "Der Gentleman", faehigkeit: "Die Menge bezaubern", text: "Wenn sein Zauberer-Spielstein in der Stadt, auf dem Marktplatz oder in den Dunklen Gassen eingesetzt wird, erhält er sofort so viele Ruhmespunkte, wie er Trickkarten besitzt." },
 ];
+
+// Schnellübersicht nach der Anleitung 1.9, Seite 28 (Erklärung der Symbole: Seite 19 und 20)
+const PHASEN = ["Stadtwürfel werfen", "Spielreihenfolge ermitteln", "Die Trommel rühren", "Aufträge erteilen", "Mitarbeiter einsetzen", "Vorstellungen geben", "Ende der Runde"];
+const RUNDENENDE = ["Mitarbeiter bezahlen (je nicht gezahlter Münze −2 Ruhm)", "Mitarbeiter kehren zurück", "Bestellte Requisiten treffen ein", "Regiepläne vorrücken", "Werbeplakate abhängen", "Rundenzähler weiterrücken"];
+const RUNDENENDE_GASSEN = ["Prophezeiungen bewegen", "Spezielle Auftragskarten ablegen"];
+const ENDWERTUNG = [
+  { id: "grundspiel", name: "Grundspiel", punkte: [["Je Trickerion-Splitter", 1], ["Je 3 Münzen", 1], ["Je Handlanger", 2], ["Je Assistent", 3], ["Je Manager", 3], ["Je Ingenieur", 3]] },
+  { id: "dunkle-gassen", name: "Die Dunklen Gassen", punkte: [["Je Trickerion-Splitter", 1], ["Je 3 Münzen", 1], ["Je spezielle Auftragskarte auf der Hand", 2], ["Je Trick mit Mindestruhm 36, wenn Bedingung und Requisiten erfüllt sind", "?"]] },
+];

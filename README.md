@@ -1,11 +1,11 @@
 # Trickerion Zauberfinder
 
-Deutsche Hilfs-App für das Brettspiel Trickerion. Requisiten der eigenen Werkstatt antippen, dann zeigt die Tabelle, welche der 48 Zauber am wenigsten Münzen kosten und was sie einbringen.
+Deutsche Hilfs-App für das Brettspiel Trickerion. Requisiten der eigenen Werkstatt antippen, dann zeigt die Tabelle, welche der 48 Tricks am wenigsten Münzen kosten und was sie einbringen.
 
 Zum Starten `index.html` im Browser öffnen. Alle Dateien müssen im selben Ordner liegen.
 
 - `index.html`, `style.css`, `app.js`: Oberfläche und Berechnung
-- `daten.js`: alle Zauber mit Werten und Endgame-Effekten, dazu die Prophezeiungen und die Fähigkeiten der Zauberer
+- `daten.js`: alle Zauber mit Werten und Endgame-Effekten, dazu die Prophezeiungen die Fähigkeiten der Zauberer, die Phasen der Spielrunde und die Endwertung
 - `bilder/`: Zauberkarten, Requisiten, Prophezeiungen und Symbole
 - `schrift/`: Schriftart Jost (Lizenz liegt bei)
 

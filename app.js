@@ -27,7 +27,7 @@
   const SORTIERUNG = [["ruhm", "ruhm", "Ruhm"], ["muenzen", "muenze", "Münzen"], ["splitter", "splitter", "Splitter"]];
 
   // ---- Zustand ----
-  const z = { eigene: {}, markt: {}, sortierung: "ruhm", schule: null, ruhm: null, nurMarkt: false, effekte: false };
+  const z = { eigene: {}, markt: {}, sortierung: "ruhm", schule: null, ruhm: null, nurMarkt: false, effekte: false, phasen: false };
   try { Object.assign(z, JSON.parse(localStorage.getItem(SPEICHER)) || {}); } catch { /* ohne Speicher starten */ }
 
   function auswerten() {
@@ -68,35 +68,40 @@
     faecher("werkstatt-faecher", z.eigene, 6);
     faecher("markt-faecher", z.markt, 4);
 
-    const markt = z.nurMarkt && !z.effekte;
+    const tabelle = !z.effekte && !z.phasen;
+    const markt = z.nurMarkt && tabelle;
     $("marktplatz").hidden = !markt;
     $("tafeln").classList.toggle("zwei", markt);
     $("nur-markt").checked = z.nurMarkt;
-    $("nur-markt").disabled = z.effekte;
+    $("nur-markt").disabled = !tabelle;
     $("effekte").checked = z.effekte;
-    $("tabellenansicht").hidden = z.effekte;
+    $("phasen").checked = z.phasen;
+    $("filter").classList.toggle("ruht", z.phasen);
+    $("tabellenansicht").hidden = !tabelle;
     $("effektansicht").hidden = !z.effekte;
+    $("phasenansicht").hidden = !z.phasen;
 
     const ruhm = z.effekte ? 36 : z.ruhm;
     for (const [gruppe, wert] of [["schulen", z.schule], ["sterne", ruhm]]) {
       $(gruppe).classList.toggle("gewaehlt", wert !== null);
       for (const b of $(gruppe).children) b.setAttribute("aria-pressed", b.dataset.wert === String(wert));
     }
-    for (const b of $("sterne").children) b.disabled = z.effekte;
+    for (const b of $("sterne").children) b.disabled = !tabelle;
+    for (const b of $("schulen").children) b.disabled = z.phasen;
     for (const e of document.getElementsByName("sortierung")) e.checked = e.value === z.sortierung;
 
     if (z.effekte) {
       $("effektansicht").innerHTML = SCHULEN.filter((s) => !z.schule || s.id === z.schule).map((s) =>
         `<section class="effekte"><h3><img src="bilder/symbole/${s.id}.webp" alt="">${s.titel}</h3>
         <ul>${ZAUBER.filter((t) => t.bonus && t.schule === s.id).map(effekt).join("")}</ul></section>`).join("") +
-        `<p class="hinweis">Die Effekte zählen nur mit der Erweiterung „Die Dunklen Gassen“ und nur, wenn du am Spielende auch alle Requisiten des Zaubers besitzt.</p>`;
+        `<p class="hinweis">Die Effekte zählen nur mit der Erweiterung „Die Dunklen Gassen“ und nur, wenn du am Spielende auch alle Requisiten des Tricks besitzt.</p>`;
       return;
     }
     const liste = auswerten();
     $("zeilen").innerHTML = liste.map(zeile).join("");
     $("leer").hidden = liste.length > 0;
     $("leer").textContent = Object.keys(z.markt).length
-      ? "Mit den Requisiten am Markt lässt sich gerade keiner dieser Zauber vorbereiten."
+      ? "Mit den Requisiten am Markt lässt sich gerade keiner dieser Tricks vorbereiten."
       : "Tippe oben beim Marktplatz die Requisiten an, die gerade am Markt liegen.";
   }
 
@@ -107,7 +112,7 @@
   $("sterne").innerHTML = [1, 16, 36].map((n) => `<button type="button" data-wert="${n}">${stern(n)}</button>`).join("");
   $("sortierung").insertAdjacentHTML("beforeend", SORTIERUNG.map(([wert, sym, text]) =>
     `<label><input type="radio" name="sortierung" value="${wert}">${bild(sym, "")}<span>${text}</span></label>`).join(""));
-  $("kopf").innerHTML = `<td></td><th scope="col"><span class="nur-vorlesen">Zauber</span></th>` +
+  $("kopf").innerHTML = `<td></td><th scope="col"><span class="nur-vorlesen">Trick</span></th>` +
     SPALTEN.map((s) => `<th scope="col" class="${s.k || ""}">${s.kopf}</th>`).join("");
   $("legende").innerHTML = SPALTEN.map((s) => `<li><span aria-hidden="true">${s.kopf}</span>${s.text}</li>`).join("");
 
@@ -116,6 +121,14 @@
   $("zauberer").innerHTML = SCHULEN.map((s) => `<section class="effekte"><h3><img src="bilder/symbole/${s.id}.webp" alt="">${s.name}</h3>
     <ul>${ZAUBERER.filter((p) => p.schule === s.id).map((p) => `<li><img src="bilder/zauberer/${p.id}.webp" alt="" loading="lazy">
       <div><h4>${p.name}</h4><p><em>${p.faehigkeit}:</em> ${p.text}</p></div></li>`).join("")}</ul></section>`).join("");
+
+  const punkte = (texte) => `<ul>${texte.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+  $("phasenansicht").innerHTML = `<section><h3>Phasen der Spielrunde</h3>
+      <ol>${PHASEN.map((p) => `<li>${p}</li>`).join("")}</ol>
+      <div class="rundenende"><div><h4>Ablauf am Ende der Runde</h4>${punkte(RUNDENENDE)}</div>
+      <div><h4>Mit Erweiterung „Die Dunklen Gassen“</h4>${punkte(RUNDENENDE_GASSEN)}</div></div></section>
+    <section><h3>Endwertung</h3><div class="wertungen">${ENDWERTUNG.map((w) => `<div class="wertung"><img src="bilder/wertung/${w.id}.webp" alt="">
+      <div><h4>${w.name}</h4><dl>${w.punkte.map(([was, ruhm]) => `<div><dt>${was}</dt><dd>${ruhm} Ruhm</dd></div>`).join("")}</dl></div></div>`).join("")}</div></section>`;
 
   // ---- Bedienung ----
   const beiKlick = (id, tun) => $(id).addEventListener("click", (e) => {
@@ -126,11 +139,12 @@
   beiKlick("werkstatt-faecher", (r) => { delete z.eigene[r]; });
   beiKlick("markt-raster", (r) => { if (z.markt[r]) delete z.markt[r]; else z.markt[r] = 1; });
   beiKlick("markt-faecher", (r) => { delete z.markt[r]; });
-  // Ein Klick zeigt genau diese Zauber, ein zweiter Klick wieder alle.
+  // Ein Klick zeigt genau diese Tricks, ein zweiter Klick wieder alle.
   beiKlick("schulen", (s) => { z.schule = z.schule === s ? null : s; });
   beiKlick("sterne", (n) => { z.ruhm = z.ruhm === +n ? null : +n; });
   $("nur-markt").addEventListener("change", (e) => { z.nurMarkt = e.target.checked; zeigen(); });
-  $("effekte").addEventListener("change", (e) => { z.effekte = e.target.checked; zeigen(); });
+  $("effekte").addEventListener("change", (e) => { z.effekte = e.target.checked; z.phasen = false; zeigen(); });
+  $("phasen").addEventListener("change", (e) => { z.phasen = e.target.checked; z.effekte = false; zeigen(); });
   $("sortierung").addEventListener("change", (e) => { z.sortierung = e.target.value; zeigen(); });
 
   const dialog = $("karte");
@@ -139,7 +153,7 @@
     if (!el) return;
     const t = ZAUBER.find((x) => x.id === el.dataset.id);
     $("karte-bild").src = `bilder/karten/${t.id}.webp`;
-    $("karte-bild").alt = `Zauberkarte ${t.name}`;
+    $("karte-bild").alt = `Trickkarte ${t.name}`;
     $("karte-name").textContent = t.name;
     $("karte-bonus").textContent = t.bonus || "";
     dialog.showModal();
