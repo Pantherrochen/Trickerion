@@ -171,7 +171,9 @@ tbody th button{width:100%;min-height:40px;text-align:left;font-weight:500;line-
 .zauberer h4{margin:0 0 3px;font-size:18px;line-height:1.2}
 .zauberer em{font-style:normal;font-weight:500;color:var(--rot)}
 
-footer{margin-top:30px;text-align:center;font-size:14px;line-height:1.45}
+footer{max-width:60ch;margin:24px auto 0;padding:0;border:0;text-align:center;color:inherit;font:400 12px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal}
+footer p{max-width:none;margin:0 0 6px;font-size:inherit}
+footer a{color:inherit}
 
 /* Zauberkarte */
 dialog{width:fit-content;max-width:94vw;max-height:none;padding:0;border:0;overflow:visible;background:none;color:var(--gold-hell)}
